@@ -1,0 +1,17 @@
+# Canonical line endings for this repository.
+#
+# This working tree is shared over SMB between moltbot (Linux) and CraigsRig
+# (Windows). These attributes outrank each machine's core.autocrlf, so the
+# repository stores LF and both hosts check out LF no matter how their git is
+# configured. A file that still carries CRLF shows up as modified on purpose:
+# that is a real deviation from policy, not the phantom whole-repo diff that
+# per-machine autocrlf settings used to produce. Fix it with
+# `git add --renormalize .` or `git checkout -- <file>`.
+* text=auto eol=lf
+
+# Windows shells that still expect CRLF.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Captures and exports: keep the bytes that produced them.
+*.csv -text
