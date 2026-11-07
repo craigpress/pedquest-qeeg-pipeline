@@ -26,3 +26,4 @@ frontend/node_modules/
 .vscode/
 .idea/
 *.swp
+.DS_Store
